@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/*
+ * Earning AI design tokens.
+ * Source: Figma "Linkedin OS v2" library (YpbT99ECfHYFdUtEIsQMK0) variables, text styles and
+ * effect styles, as used by the "All-in-one-ai" file (4spvDlUZ3CVSQqXwmO4OOQ).
+ * Names map 1:1 to Figma: bg/canvas -> bg-canvas, text/primary -> text-primary,
+ * border/strong -> border-line-strong, radius/sm -> rounded-sm, Heading/H1 -> text-h1 ...
+ * Tailwind's default palette, radii, shadows and type scale are removed so only
+ * design-system values can be used. Spacing uses Tailwind's 4px scale (space/6 = 1.5, space/10 = 2.5 ...).
+ */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+
+  /* Background */
+  --color-canvas: #eceef2;
+  --color-surface: #ffffff;
+  --color-subtle: #f4f5f8;
+  --color-hover: #e9ebf0;
+  --color-ink: #16171d;
+  --color-ink-raised: #24262f;
+
+  /* Border */
+  --color-line: #e3e5eb;
+  --color-line-strong: #cdd1da;
+  --color-line-on-ink: #2e3039;
+
+  /* Text */
+  --color-primary: #16171d;
+  --color-secondary: #5c606b;
+  --color-tertiary: #8b909b;
+  --color-on-accent: #ffffff;
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #9a9eaa;
+  --color-on-lime: #16171d;
+
+  /* Brand + status */
+  --color-accent: #3550e6;
+  --color-accent-hover: #2a42c9;
+  --color-accent-subtle: #e8ebfd;
+  --color-accent-fg: #2b40c4;
+  --color-lime: #d3f36b;
+  --color-lime-subtle: #f1fbd2;
+  --color-lime-fg: #4a5b0c;
+  --color-success: #1f8a55;
+  --color-success-subtle: #e3f5eb;
+  --color-success-fg: #17693f;
+  --color-warning: #c98a0c;
+  --color-warning-subtle: #fdf4dc;
+  --color-warning-fg: #8a5d05;
+  --color-danger: #d6453d;
+  --color-danger-subtle: #fde9e7;
+  --color-danger-fg: #a8322b;
+  --color-sky: #2fa3b8;
+  --color-sky-subtle: #e0f4f7;
+  --color-sky-fg: #1d6f7e;
+  --color-neutral-subtle: #eef0f4;
+  --color-neutral-fg: #4b4f59;
+  /* Chart (Figma variable collection "Chart"): categorical series in rank order, Other, pace line */
+  --color-series-1: #2a78d6;
+  --color-series-2: #eb6834;
+  --color-series-3: #1baf7a;
+  --color-series-4: #eda100;
+  --color-series-5: #e87ba4;
+  --color-series-other: #b4b2a9;
+  --color-pace: #52514e;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Radius */
+  --radius-2xs: 4px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Effects */
+  --shadow-float: 0 16px 48px 0 rgb(23 26 51 / 0.16), 0 2px 6px 0 rgb(23 26 51 / 0.06);
+  --shadow-overlay: 0 24px 64px 0 rgb(13 13 26 / 0.28);
+  --shadow-drawer: -12px 0 48px 0 rgb(13 13 26 / 0.2);
+  --shadow-soft: 0 6px 20px 0 rgb(23 26 51 / 0.06);
+  --shadow-toast: 0 12px 32px 0 rgb(23 23 28 / 0.22);
+  --shadow-focus-accent: 0 0 0 4px rgb(53 79 230 / 0.12);
+  --shadow-focus-ring: 0 0 0 4px rgb(53 79 230 / 0.16);
+
+  /* Sizes */
+  --container-auth-form: 400px;
+  --container-readable: 640px;
+  --container-page: 1200px;
+
+  /* Fonts */
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Text styles (Figma) */
+  --text-marketing-hero: 64px;
+  --text-marketing-hero--line-height: 68px;
+  --text-marketing-hero--letter-spacing: -2.4px;
+  --text-marketing-hero--font-weight: 600;
+  --text-marketing-lead: 18px;
+  --text-marketing-lead--line-height: 28px;
+  --text-display: 40px;
+  --text-display--line-height: 46px;
+  --text-display--letter-spacing: -1.2px;
+  --text-display--font-weight: 600;
+  --text-h1: 28px;
+  --text-h1--line-height: 34px;
+  --text-h1--letter-spacing: -0.6px;
+  --text-h1--font-weight: 600;
+  --text-h2: 20px;
+  --text-h2--line-height: 26px;
+  --text-h2--letter-spacing: -0.3px;
+  --text-h2--font-weight: 600;
+  --text-h3: 16px;
+  --text-h3--line-height: 22px;
+  --text-h3--letter-spacing: -0.1px;
+  --text-h3--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-metric-xl: 44px;
+  --text-metric-xl--line-height: 48px;
+  --text-metric-xl--letter-spacing: -1.6px;
+  --text-metric-xl--font-weight: 600;
+  --text-metric-l: 30px;
+  --text-metric-l--line-height: 34px;
+  --text-metric-l--letter-spacing: -0.8px;
+  --text-metric-l--font-weight: 600;
+  --text-metric-m: 20px;
+  --text-metric-m--line-height: 24px;
+  --text-metric-m--letter-spacing: -0.4px;
+  --text-metric-m--font-weight: 600;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--letter-spacing: 0.96px;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
