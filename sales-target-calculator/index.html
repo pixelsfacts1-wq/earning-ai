@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#eceef2">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales Target Calculator</title>
+<meta name="description" content="Enter your revenue goal and price. See exactly how many sales, calls, leads and reachouts you need — or what ad budget it takes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Earning AI design tokens (src/app/globals.css, Figma "Linkedin OS v2"). Light only, like the app. */
+:root{
+  --color-canvas:#eceef2; --color-surface:#ffffff; --color-subtle:#f4f5f8; --color-hover:#e9ebf0;
+  --color-ink:#16171d; --color-ink-raised:#24262f;
+  --color-line:#e3e5eb; --color-line-strong:#cdd1da;
+  --color-primary:#16171d; --color-secondary:#5c606b; --color-tertiary:#8b909b;
+  --color-on-ink:#ffffff; --color-on-ink-muted:#9a9eaa; --color-on-lime:#16171d;
+  --color-accent:#3550e6; --color-accent-hover:#2a42c9; --color-accent-subtle:#e8ebfd; --color-accent-fg:#2b40c4;
+  --color-lime:#d3f36b; --color-lime-subtle:#f1fbd2;
+  --color-success-fg:#17693f; --color-danger-fg:#a8322b;
+  --radius-xs:6px; --radius-sm:10px; --radius-md:14px; --radius-full:999px;
+  --shadow-soft:0 6px 20px 0 rgb(23 26 51 / 0.06);
+  --shadow-focus-accent:0 0 0 4px rgb(53 79 230 / 0.12);
+  --shadow-focus-ring:0 0 0 4px rgb(53 79 230 / 0.16);
+  --font-sans:"Onest",ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,monospace;
+  --gap:clamp(8px,1.6vh,16px);
+  --fs:clamp(12px,1.75vh,14px);
+}
+html{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--color-canvas);color:var(--color-primary);font-family:var(--font-sans);font-size:var(--fs);line-height:1.43;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap) max(16px,env(safe-area-inset-left));max-width:1200px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{flex:none;width:clamp(30px,4.6vh,36px);height:clamp(30px,4.6vh,36px);border-radius:var(--radius-sm);background:var(--color-lime);display:flex;align-items:center;justify-content:center}
+.logo svg{width:55%;height:55%}
+h1{font-size:clamp(16px,2.6vh,20px);font-weight:600;letter-spacing:-.3px;line-height:1.3}
+h1 small{display:block;font-size:12px;line-height:16px;font-weight:400;color:var(--color-secondary);letter-spacing:0}
+.cur{font:inherit;font-weight:500;font-size:12px;height:32px;border:1px solid var(--color-line-strong);background:var(--color-surface);color:var(--color-primary);border-radius:var(--radius-full);padding:0 10px;cursor:pointer;outline:none}
+.cur:hover{background:var(--color-subtle)} .cur:focus-visible{box-shadow:var(--shadow-focus-ring)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:var(--gap)}
+.panel{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-soft);padding:clamp(10px,2vh,20px);min-height:0;display:flex;flex-direction:column;gap:var(--gap)}
+.sec-title{font-family:var(--font-mono);font-size:11px;line-height:16px;font-weight:400;text-transform:uppercase;letter-spacing:.96px;color:var(--color-secondary);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.sec-title button{all:unset;cursor:pointer;font-family:var(--font-sans);font-size:12px;font-weight:500;color:var(--color-accent-fg);text-transform:none;letter-spacing:0;border-radius:var(--radius-xs)}
+.sec-title button:hover{color:var(--color-accent-hover)} .sec-title button:focus-visible{box-shadow:var(--shadow-focus-ring)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--color-subtle);border:1px solid var(--color-line);border-radius:var(--radius-full);padding:3px}
+.seg button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--color-secondary);padding:clamp(4px,.9vh,7px) 0;border-radius:var(--radius-full);cursor:pointer;transition:background-color .15s,color .15s;outline:none}
+.seg button:hover{color:var(--color-primary)}
+.seg button:focus-visible{box-shadow:var(--shadow-focus-ring)}
+.seg button[aria-pressed="true"]{background:var(--color-ink);color:var(--color-on-ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+label.f span{font-size:12px;line-height:16px;color:var(--color-secondary);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inwrap{display:flex;align-items:center;gap:4px;background:var(--color-surface);border:1px solid var(--color-line-strong);border-radius:var(--radius-sm);padding:0 12px;transition:border-color .15s,box-shadow .15s}
+.inwrap:focus-within{border-color:var(--color-accent);box-shadow:var(--shadow-focus-accent)}
+.inwrap i{font-style:normal;color:var(--color-tertiary);font-weight:400}
+.inwrap input{font:inherit;font-weight:500;width:100%;min-width:0;border:0;background:transparent;color:var(--color-primary);padding:clamp(5px,1.1vh,10px) 0;outline:none}
+.inwrap input::placeholder{color:var(--color-tertiary)}
+.big .inwrap input{font-size:1.1em;font-weight:600}
+.hint{font-size:12px;line-height:16px;color:var(--color-tertiary)}
+
+/* results */
+.results{gap:var(--gap)}
+.funnel{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(4px,.8vh,8px)}
+.row{flex:1;min-height:0;display:flex;justify-content:center}
+.bar{height:100%;border-radius:var(--radius-sm);color:var(--color-on-ink);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 clamp(10px,1.6vw,20px);transition:width .3s}
+.bar .l{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.bar .l b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .l em{font-style:normal;font-size:12px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .v{text-align:right;line-height:1.1;flex:none}
+.bar .v strong{font-size:clamp(16px,3vh,30px);font-weight:600;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.bar .v small{display:block;font-family:var(--font-mono);font-size:11px;opacity:.72}
+.r0 .bar{width:58%;background:var(--color-lime);color:var(--color-on-lime)}
+.r1 .bar{width:66%;background:var(--color-ink)}
+.r2 .bar{width:76%;background:var(--color-ink-raised)}
+.r3 .bar{width:88%;background:var(--color-accent-fg)}
+.r4 .bar{width:100%;background:var(--color-accent)}
+.cards{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{background:var(--color-subtle);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:clamp(6px,1.3vh,12px) 12px;min-width:0}
+.card span{display:block;font-size:12px;line-height:16px;color:var(--color-secondary);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card strong{display:block;font-size:clamp(14px,2.4vh,20px);font-weight:600;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{display:block;font-size:11px;line-height:15px;color:var(--color-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.good strong{color:var(--color-success-fg)} .card.bad strong{color:var(--color-danger-fg)}
+.meter{height:6px;background:var(--color-line);border-radius:var(--radius-full);overflow:hidden;margin-top:4px}
+.meter div{height:100%;background:var(--color-accent);width:0;transition:width .3s}
+.note{flex:none;text-align:center}
+.note b{color:var(--color-secondary);font-weight:600}
+.mb{display:none}
+
+/* phone */
+@media (max-width:760px){
+  :root{--fs:clamp(11px,1.65vh,14px);--gap:clamp(6px,1.1vh,12px)}
+  main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .panel{padding:10px;gap:8px}
+  .grid4{grid-template-columns:repeat(4,1fr);gap:6px}
+  .grid4 .inwrap{padding:0 8px}
+  .hint.desk{display:none}
+  .bar{padding:0 10px}
+  .bar .l em{display:none}
+  .r0 .bar{width:64%} .r1 .bar{width:72%} .r2 .bar{width:80%} .r3 .bar{width:90%}
+  .cards{grid-template-columns:1fr 1fr;gap:6px}
+  .card{padding:5px 9px}
+  .note{display:none}
+  .dk{display:none} .mb{display:inline}
+  h1 small{display:none}
+  label.f{gap:3px}
+  .grid4 label.f span{font-size:11px;letter-spacing:-.2px}
+  .sec-title{margin-bottom:4px}
+}
+@media (max-height:620px){ .hint{display:none} h1 small{display:none} }
+/* short phones: tighten inputs and cards so the funnel keeps readable bars */
+@media (max-width:760px) and (max-height:720px){
+  .inwrap input{padding:4px 0}
+  .seg button{padding:3px 0}
+  .sec-title{margin-bottom:2px}
+  .panel{gap:6px;padding:8px 10px}
+  label.f{gap:2px}
+  .card{padding:4px 9px}
+  .card small{display:none}
+  .row{min-height:22px}
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition-duration:.01ms!important} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M16.707 9.80156L7.95703 19.1766C7.86431 19.2755 7.74191 19.3416 7.60831 19.3649C7.47472 19.3882 7.33717 19.3674 7.21643 19.3057C7.09568 19.2439 6.9983 19.1446 6.93896 19.0227C6.87963 18.9007 6.86157 18.7628 6.8875 18.6297L8.03281 12.9008L3.53047 11.2102C3.43377 11.174 3.34755 11.1144 3.27949 11.0368C3.21143 10.9592 3.16366 10.8659 3.14044 10.7653C3.11723 10.6647 3.11929 10.5599 3.14646 10.4603C3.17362 10.3607 3.22503 10.2694 3.29609 10.1945L12.0461 0.819531C12.1388 0.720575 12.2612 0.654462 12.3948 0.63117C12.5284 0.607877 12.666 0.628669 12.7867 0.690407C12.9074 0.752146 13.0048 0.851481 13.0642 0.973423C13.1235 1.09537 13.1416 1.2333 13.1156 1.36641L11.9672 7.10156L16.4695 8.78984C16.5655 8.82626 16.651 8.88575 16.7186 8.96307C16.7861 9.04039 16.8336 9.13315 16.8567 9.23315C16.8799 9.33316 16.8781 9.43734 16.8514 9.53647C16.8248 9.63561 16.7741 9.72665 16.7039 9.80156H16.707Z" fill="#16171D"/></svg></div>
+      <h1>Sales Target Calculator<small>Type your goal. See exactly what it takes.</small></h1>
+    </div>
+    <select class="cur" id="cur" aria-label="Currency">
+      <option value="₹|en-IN">₹ INR</option>
+      <option value="$|en-US">$ USD</option>
+      <option value="€|de-DE">€ EUR</option>
+      <option value="£|en-GB">£ GBP</option>
+    </select>
+  </header>
+
+  <main>
+    <!-- INPUTS -->
+    <section class="panel" aria-label="Your numbers">
+      <div>
+        <div class="sec-title">1 · Plan for a</div>
+        <div class="seg" role="group" aria-label="Period">
+          <button data-p="year" aria-pressed="false">Year</button>
+          <button data-p="month" aria-pressed="true">Month</button>
+          <button data-p="week" aria-pressed="false">Week</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title">2 · Your goal</div>
+        <div class="grid2 big">
+          <label class="f"><span id="tLbl">Revenue target</span>
+            <div class="inwrap"><i class="cs">₹</i><input id="target" inputmode="numeric" autocomplete="off" value="5,00,000"></div></label>
+          <label class="f"><span>Price per sale</span>
+            <div class="inwrap"><i class="cs">₹</i><input id="price" inputmode="numeric" autocomplete="off" value="20,000"></div></label>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title">3 · Your averages <button id="reset" type="button">Reset</button></div>
+        <div class="grid4">
+          <label class="f" title="Out of every 100 sales calls, how many buy?"><span>Close rate</span>
+            <div class="inwrap"><input id="close" inputmode="decimal" value="25"><i>%</i></div></label>
+          <label class="f" title="How many leads you need to book 1 sales call"><span>Leads / call</span>
+            <div class="inwrap"><input id="lpc" inputmode="decimal" value="2.5"></div></label>
+          <label class="f" title="How many messages/DMs you send to get 1 lead"><span>Msgs / lead</span>
+            <div class="inwrap"><input id="rpl" inputmode="decimal" value="5"></div></label>
+          <label class="f" title="What you pay in ads for 1 lead"><span>Ad cost / lead</span>
+            <div class="inwrap"><i class="cs">₹</i><input id="cpl" inputmode="numeric" value="200"></div></label>
+        </div>
+        <p class="hint desk" style="margin-top:6px">Not sure? Keep these. They're common starting numbers.</p>
+      </div>
+
+      <div>
+        <div class="sec-title">4 · Track progress <span style="text-transform:none;letter-spacing:0;font-weight:400">optional</span></div>
+        <div class="grid2">
+          <label class="f"><span>Revenue so far</span>
+            <div class="inwrap"><i class="cs">₹</i><input id="aRev" inputmode="numeric" placeholder="0"></div></label>
+          <label class="f"><span>Sales so far</span>
+            <div class="inwrap"><input id="aSales" inputmode="numeric" placeholder="0"></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="panel results" aria-label="What you need" aria-live="polite">
+      <div class="sec-title" style="margin:0"><span id="resTitle">What you need this month</span></div>
+      <div class="funnel">
+        <div class="row r0"><div class="bar"><div class="l"><b><span class="dk">Revenue goal</span><span class="mb">Goal</span></b><em>Your target</em></div><div class="v"><strong id="oRev">—</strong></div></div></div>
+        <div class="row r1"><div class="bar"><div class="l"><b>Sales</b><em id="e1">Goal ÷ price</em></div><div class="v"><strong id="oSales">—</strong><small id="xSales"></small></div></div></div>
+        <div class="row r2"><div class="bar"><div class="l"><b>Sales calls</b><em id="e2">25% of calls buy</em></div><div class="v"><strong id="oCalls">—</strong><small id="xCalls"></small></div></div></div>
+        <div class="row r3"><div class="bar"><div class="l"><b>Leads</b><em id="e3">2.5 leads per call</em></div><div class="v"><strong id="oLeads">—</strong><small id="xLeads"></small></div></div></div>
+        <div class="row r4"><div class="bar"><div class="l"><b>Organic reachouts</b><em id="e4">5 messages per lead</em></div><div class="v"><strong id="oReach">—</strong><small id="xReach"></small></div></div></div>
+      </div>
+      <div class="cards">
+        <div class="card"><span>Or: paid ad budget</span><strong id="oBudget">—</strong><small id="xBudget">to buy all leads</small></div>
+        <div class="card" id="cProfit"><span>Est. profit (with ads)</span><strong id="oProfit">—</strong><small>goal − ad budget</small></div>
+        <div class="card"><span>Daily plan</span><strong id="oDaily">—</strong><small id="xDaily">reachouts / day</small></div>
+        <div class="card" id="cProg"><span>Progress</span><strong id="oProg">—</strong><small id="xProg">add actuals to track</small><div class="meter"><div id="mProg"></div></div></div>
+      </div>
+      <p class="hint note">Counts are rounded <b>up</b>, because you can't make 2.08 sales. You'd need 3.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var DEF = {close:"25", lpc:"2.5", rpl:"5", cpl:"200"};
+  var DAYS = {year:365, month:30, week:7};
+  var NAME = {year:"this year", month:"this month", week:"this week"};
+  var period = "month", sym = "₹", loc = "en-IN";
+
+  function num(v){ var n = parseFloat(String(v).replace(/[^0-9.]/g,"")); return isFinite(n) ? n : 0; }
+  function fmt(n, d){ return n.toLocaleString(loc, {maximumFractionDigits: d||0}); }
+  function money(n){ return (n < 0 ? "−" : "") + sym + fmt(Math.abs(Math.round(n))); }
+  function up(n){ return Math.ceil(n - 1e-9); }
+  function exact(n){ return Math.abs(n - Math.round(n)) < 1e-9 ? "" : "exact " + fmt(n, 2); }
+
+  // Format money/count fields with thousands separators as the user types.
+  ["target","price","cpl","aRev","aSales"].forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      var pos = el.selectionStart, before = el.value.slice(0,pos).replace(/[^0-9]/g,"").length;
+      var digits = el.value.replace(/[^0-9]/g,"");
+      el.value = digits ? Number(digits).toLocaleString(loc) : "";
+      var i = 0, seen = 0;
+      while (i < el.value.length && seen < before){ if (/[0-9]/.test(el.value[i])) seen++; i++; }
+      try { el.setSelectionRange(i,i); } catch(e){}
+    });
+  });
+
+  function calc(){
+    var target = num($("target").value), price = num($("price").value);
+    var close = num($("close").value), lpc = num($("lpc").value), rpl = num($("rpl").value), cpl = num($("cpl").value);
+    var aRev = num($("aRev").value), aSales = num($("aSales").value);
+
+    $("e2").textContent = fmt(close,1) + "% of calls buy";
+    $("e3").textContent = fmt(lpc,2) + " leads per call";
+    $("e4").textContent = fmt(rpl,2) + " messages per lead";
+    $("e1").textContent = price > 0 ? "Goal ÷ " + money(price) : "Add a price to start";
+    $("oRev").textContent = target > 0 ? money(target) : "—";
+
+    var ok = target > 0 && price > 0 && close > 0;
+    var sales = ok ? target / price : 0;
+    var calls = ok ? sales / (close/100) : 0;
+    var leads = calls * lpc, reach = leads * rpl, budget = leads * cpl;
+
+    function put(id, v){ $("o"+id).textContent = ok ? fmt(up(v)) : "—"; $("x"+id).textContent = ok ? exact(v) : ""; }
+    put("Sales", sales); put("Calls", calls); put("Leads", leads); put("Reach", reach);
+
+    $("oBudget").textContent = ok ? money(budget) : "—";
+    $("xBudget").textContent = ok ? fmt(up(leads)) + " leads × " + money(cpl) : "to buy all leads";
+    var profit = target - budget;
+    $("oProfit").textContent = ok ? money(profit) : "—";
+    $("cProfit").className = "card " + (!ok ? "" : profit >= 0 ? "good" : "bad");
+
+    var d = DAYS[period];
+    $("oDaily").textContent = ok ? fmt(up(reach/d)) : "—";
+    $("xDaily").textContent = ok ? "reachouts · " + fmt(up(calls/d)) + (up(calls/d) === 1 ? " call" : " calls") + " / day" : "reachouts / day";
+
+    var pct = null, sub = "add actuals to track";
+    if (aRev > 0 && target > 0){ pct = aRev/target*100; sub = money(aRev) + " of " + money(target); }
+    else if (aSales > 0 && ok){ pct = aSales/up(sales)*100; sub = fmt(aSales) + " of " + fmt(up(sales)) + " sales"; }
+    if (aRev > 0 && aSales > 0 && ok) sub += " · " + fmt(aSales) + "/" + fmt(up(sales)) + " sales";
+    $("oProg").textContent = pct === null ? "—" : fmt(pct, 1) + "%";
+    $("xProg").textContent = sub;
+    $("mProg").style.width = pct === null ? "0" : Math.min(100, pct) + "%";
+    $("cProg").className = "card" + (pct !== null && pct >= 100 ? " good" : "");
+  }
+
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      period = b.dataset.p;
+      document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+      $("tLbl").textContent = "Revenue target / " + period;
+      $("resTitle").textContent = "What you need " + NAME[period];
+      calc();
+    });
+  });
+
+  $("cur").addEventListener("change", function(){
+    var p = this.value.split("|"); sym = p[0]; loc = p[1];
+    document.querySelectorAll(".cs").forEach(function(e){ e.textContent = sym; });
+    ["target","price","cpl","aRev","aSales"].forEach(function(id){
+      var el = $(id), v = el.value.replace(/[^0-9]/g,""); el.value = v ? Number(v).toLocaleString(loc) : "";
+    });
+    calc();
+  });
+
+  $("reset").addEventListener("click", function(){ for (var k in DEF) $(k).value = DEF[k]; calc(); });
+  document.querySelectorAll("input").forEach(function(i){ i.addEventListener("input", calc); });
+  $("tLbl").textContent = "Revenue target / month";
+  calc();
+})();
+</script>
+</body>
+</html>

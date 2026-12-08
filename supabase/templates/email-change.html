@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Confirm your new email</title>
+</head>
+<body style="margin:0;padding:0;background:#eceef2;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#eceef2;">Confirm the new email address for your Earning AI account.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eceef2;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+<tr><td style="padding:0 4px 20px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="28" height="28" align="center" valign="middle" style="width:28px;height:28px;background:#d3f36b;border-radius:7px;font:700 15px/28px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;color:#16171d;">E</td>
+<td style="padding-left:10px;font:600 15px/20px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;color:#16171d;">Earning AI</td>
+</tr></table>
+</td></tr>
+<tr><td style="background:#ffffff;border:1px solid #e3e5eb;border-radius:12px;padding:36px 32px;">
+<h1 style="margin:0 0 12px;font:600 24px/32px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-0.4px;color:#16171d;">Confirm your new email</h1>
+<p style="margin:0 0 28px;font:400 15px/24px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;color:#5b5f6b;">Confirm that you want to use {{ .NewEmail }} for your Earning AI account.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="background:#16171d;border-radius:8px;">
+<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change" style="display:inline-block;padding:12px 22px;font:600 14px/20px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;color:#ffffff;text-decoration:none;">Confirm new email</a>
+</td></tr></table>
+<p style="margin:28px 0 6px;font:400 13px/20px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;color:#8a8f9c;">Button not working? Paste this link into your browser:</p>
+<p style="margin:0;font:400 12px/18px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;word-break:break-all;"><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change" style="color:#5b5f6b;">{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change</a></p>
+</td></tr>
+<tr><td style="padding:20px 4px 0;font:400 12px/18px 'Onest','Segoe UI',Helvetica,Arial,sans-serif;color:#8a8f9c;">Sent because an email change was requested for {{ .Email }}. If it wasn’t you, ignore this email.<br>Earning AI · Seven tools, one login.</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
