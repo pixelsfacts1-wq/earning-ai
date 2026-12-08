@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate app (PIN client edition) with its own config.
+    "client-edition/**",
   ]),
 ]);
 
